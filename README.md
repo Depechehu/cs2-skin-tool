@@ -1,7 +1,15 @@
-# CS2 Skin Tool
+<div align="center">
+  <img src="assets/banner.svg" alt="CS2 Skin Tool — офлайн-каталог скинов CS2, трейд-ап калькулятор и учёт инвентаря" width="100%">
+</div>
 
-[![tests](https://github.com/Depechehu/cs2-skin-tool/actions/workflows/tests.yml/badge.svg)](https://github.com/Depechehu/cs2-skin-tool/actions/workflows/tests.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+<p align="center">
+  <a href="https://github.com/Depechehu/cs2-skin-tool/releases/tag/v1.0.0"><b>Релиз v1.0.0</b></a> ·
+  <a href="https://github.com/Depechehu/cs2-skin-tool/releases/download/v1.0.0/cs2-skin-tool.exe">Скачать cs2-skin-tool.exe</a> ·
+  <a href="https://github.com/Depechehu/cs2-skin-tool/releases/download/v1.0.0/cs2-skin-tool.exe.sha256">SHA-256</a> ·
+  <a href="https://github.com/Depechehu/cs2-skin-tool">Исходники</a> ·
+  <a href="CHANGELOG.md">CHANGELOG</a> ·
+  <a href="LICENSE">Лицензия MIT</a>
+</p>
 
 Офлайн-инструмент командной строки для фанатов Counter-Strike 2: **каталог скинов**, **калькулятор трейд-ап контрактов** и **учёт инвентаря** с экспортом в CSV и HTML.
 
@@ -13,8 +21,8 @@
 - **Трейд-ап калькулятор** — 10 скинов одной редкости → распределение вероятностей исходов, ожидаемая стоимость, прибыль и ROI; поддержка float (износа) и собственных цен покупки.
 - **Инвентарь** — добавление и списание скинов, расчёт вложений, текущей стоимости и прибыли, хранение в JSON.
 - **Отчёты** — CSV (UTF-8 с BOM, разделитель `;` — открывается в русском Excel) и автономный HTML с тёмной темой.
-- **Свой каталог** — `--catalog path/to/catalog.json`.
-- **42+ автотеста** (pytest) и CI в GitHub Actions.
+- **Свой каталог** — `--catalog path/to/catalog.json` для любой команды.
+- **44 автотеста** (pytest) и CI в GitHub Actions.
 
 ## Быстрый старт
 
@@ -22,7 +30,9 @@
 
 Скачайте `cs2-skin-tool.exe` со страницы релиза:
 
-<https://github.com/Depechehu/cs2-skin-tool/releases/tag/v1.0.0>
+- [Релиз v1.0.0](https://github.com/Depechehu/cs2-skin-tool/releases/tag/v1.0.0)
+- [cs2-skin-tool.exe](https://github.com/Depechehu/cs2-skin-tool/releases/download/v1.0.0/cs2-skin-tool.exe) — 10 249 939 байт
+- [cs2-skin-tool.exe.sha256](https://github.com/Depechehu/cs2-skin-tool/releases/download/v1.0.0/cs2-skin-tool.exe.sha256) — SHA-256 `a57e7d5dcffbd5c6ed715e5ca43bb5a1e1a9b5bf169c67fb354141238a381831`
 
 Проверка контрольной суммы (PowerShell):
 
@@ -47,7 +57,7 @@ python -m pip install .
 cs2-skin-tool --version
 ```
 
-## Примеры
+## Примеры CLI
 
 ### Каталог
 
@@ -58,27 +68,46 @@ cs2-skin-tool catalog --search asiimov
 # Все Covert-скины, сначала дорогие
 cs2-skin-tool catalog --rarity Covert --sort price-desc
 
-# Скины AWP до $10 и сохранить отчёт в HTML
-cs2-skin-tool catalog --weapon AWP --max-price 10 --out catalog.html
+# Скины AWP до $10
+cs2-skin-tool catalog --weapon AWP --max-price 10
+
+# Фильтр по коллекции и цене
+cs2-skin-tool catalog --collection "The Phoenix Collection" --min-price 1 --max-price 50
+
+# Машиночитаемый вывод
+cs2-skin-tool catalog --rarity Covert --json
+
+# Экспорт в CSV (формат определяется по расширению .csv)
+cs2-skin-tool catalog --rarity Covert --out catalog-covert.csv
+
+# Экспорт в HTML-отчёт
+cs2-skin-tool catalog --weapon AWP --out catalog-awp.html
+
+# Экспорт с явным указанием формата
+cs2-skin-tool catalog --search redline --format csv --out redlines.csv
+cs2-skin-tool catalog --search redline --format html --out redlines.html
 ```
 
 ### Трейд-ап калькулятор
 
-Передайте ровно 10 скинов одной редкости — по `--skin` на каждый (id или название):
+Передайте ровно 10 скинов одной редкости — по `--skin` на каждый (id или название).
 
 ```powershell
-cs2-skin-tool tradeup `
-  --skin phoenix-ak-47-redline --skin phoenix-ak-47-redline --skin phoenix-ak-47-redline `
-  --skin phoenix-ak-47-redline --skin phoenix-ak-47-redline --skin phoenix-ak-47-redline `
-  --skin phoenix-ak-47-redline --skin phoenix-ak-47-redline --skin phoenix-ak-47-redline `
-  --skin phoenix-ak-47-redline
+# 10 одинаковых входов Classified → возможный Covert
+cs2-skin-tool tradeup --skin phoenix-ak-47-redline --skin phoenix-ak-47-redline --skin phoenix-ak-47-redline --skin phoenix-ak-47-redline --skin phoenix-ak-47-redline --skin phoenix-ak-47-redline --skin phoenix-ak-47-redline --skin phoenix-ak-47-redline --skin phoenix-ak-47-redline --skin phoenix-ak-47-redline
+
+# Смешанный контракт: 7 × AK-47 Redline + 3 × Glock-18 Water Elemental
+cs2-skin-tool tradeup --skin phoenix-ak-47-redline --skin phoenix-ak-47-redline --skin phoenix-ak-47-redline --skin phoenix-ak-47-redline --skin phoenix-ak-47-redline --skin phoenix-ak-47-redline --skin phoenix-ak-47-redline --skin phoenix-glock-18-water-elemental --skin phoenix-glock-18-water-elemental --skin phoenix-glock-18-water-elemental
+
+# Свой float (10 значений) и свои цены покупки (10 значений)
+cs2-skin-tool tradeup --skin phoenix-ak-47-redline --skin phoenix-ak-47-redline --skin phoenix-ak-47-redline --skin phoenix-ak-47-redline --skin phoenix-ak-47-redline --skin phoenix-ak-47-redline --skin phoenix-ak-47-redline --skin phoenix-ak-47-redline --skin phoenix-ak-47-redline --skin phoenix-ak-47-redline --float 0.15 --float 0.15 --float 0.15 --float 0.15 --float 0.15 --float 0.15 --float 0.15 --float 0.15 --float 0.15 --float 0.15 --cost 6.0 --cost 6.0 --cost 6.0 --cost 6.0 --cost 6.0 --cost 6.0 --cost 6.0 --cost 6.0 --cost 6.0 --cost 6.0
+
+# JSON для скриптов
+cs2-skin-tool tradeup --skin phoenix-ak-47-redline --skin phoenix-ak-47-redline --skin phoenix-ak-47-redline --skin phoenix-ak-47-redline --skin phoenix-ak-47-redline --skin phoenix-ak-47-redline --skin phoenix-ak-47-redline --skin phoenix-ak-47-redline --skin phoenix-ak-47-redline --skin phoenix-ak-47-redline --json
+
+# Трейд-ап по своему каталогу
+cs2-skin-tool tradeup --catalog examples/custom-catalog.json --skin demo-ak-47-mil --skin demo-ak-47-mil --skin demo-ak-47-mil --skin demo-ak-47-mil --skin demo-ak-47-mil --skin demo-ak-47-mil --skin demo-ak-47-mil --skin demo-ak-47-mil --skin demo-ak-47-mil --skin demo-ak-47-mil
 ```
-
-Дополнительно:
-
-- `--float 0.15` (10 значений) — средний float и прогноз float для каждого исхода;
-- `--cost 5.0` (10 значений) — свои цены покупки;
-- `--json` — машиночитаемый вывод.
 
 Как считается (механика трейд-апа CS2):
 
@@ -90,24 +119,43 @@ cs2-skin-tool tradeup `
 ### Инвентарь
 
 ```powershell
-# Добавить скин (цена по умолчанию — из каталога)
+# Добавить скин (цена покупки по умолчанию — из каталога)
 cs2-skin-tool inv add "AK-47 | Redline" --qty 2 --buy 8.5 --wear 0.1842 --note "куплено на маркете"
+
+# Добавить скин по цене из каталога (без --buy)
+cs2-skin-tool inv add "AWP | Asiimov" --qty 1
 
 # Показать инвентарь и прибыль
 cs2-skin-tool inv list
+
+# То же в JSON
+cs2-skin-tool inv list --json
 
 # Списать 1 шт. или весь скин
 cs2-skin-tool inv remove "AK-47 | Redline" --qty 1
 cs2-skin-tool inv remove "AK-47 | Redline"
 
-# Экспорт отчёта
+# Экспорт отчёта в HTML
 cs2-skin-tool inv export --out report.html
+
+# Экспорт отчёта в CSV (открывается в Excel)
 cs2-skin-tool inv export --out report.csv
+
+# Экспорт с явным форматом
+cs2-skin-tool inv export --format csv --out report.csv
+cs2-skin-tool inv export --format html --out report.html
+
+# Свой файл инвентаря и свой каталог
+cs2-skin-tool inv add "AK-47 | Redline" --qty 1 --buy 7.0 --catalog examples/custom-catalog.json --file .\demo-inventory.json
+cs2-skin-tool inv list --catalog examples/custom-catalog.json --file .\demo-inventory.json
+cs2-skin-tool inv export --out demo-inventory.html --catalog examples/custom-catalog.json --file .\demo-inventory.json
 ```
 
 Файл инвентаря по умолчанию: `%APPDATA%\cs2-skin-tool\inventory.json` (Linux/macOS — `~/.local/share/cs2-skin-tool/inventory.json`). Каталог можно переопределить переменной окружения `CS2_SKIN_TOOL_HOME`, а также параметром `--file` у любой команды `inv`.
 
 ## Свой каталог
+
+Встроенный каталог — демонстрационный. Свой можно передать через `--catalog` в любую команду: `catalog`, `tradeup`, `inv add`, `inv list`, `inv remove`, `inv export`. Полный пример лежит в [`examples/custom-catalog.json`](examples/custom-catalog.json).
 
 ```json
 {
@@ -131,7 +179,12 @@ cs2-skin-tool inv export --out report.csv
 Поддерживаемые редкости: `Consumer`, `Industrial`, `Mil-Spec`, `Restricted`, `Classified`, `Covert`, `Exceedingly Rare`. Поле `id` необязательно — если его нет, оно строится из коллекции, оружия и названия. Для трейд-апа из коллекции должен существовать следующий уровень редкости, иначе расчёт вернёт понятную ошибку.
 
 ```powershell
-cs2-skin-tool catalog --catalog my-catalog.json --search redline
+# Поиск по своему каталогу
+cs2-skin-tool catalog --catalog examples/custom-catalog.json --search redline
+
+# CSV и HTML по своему каталогу
+cs2-skin-tool catalog --catalog examples/custom-catalog.json --out custom-catalog.csv
+cs2-skin-tool catalog --catalog examples/custom-catalog.json --out custom-catalog.html
 ```
 
 ## Структура проекта
@@ -146,6 +199,8 @@ cs2_skin_tool/
 ├── utils.py          форматирование и слаги
 ├── __main__.py       точка входа (python -m cs2_skin_tool и EXE)
 └── data/skins.json   демонстрационный каталог (85 скинов)
+assets/banner.svg     баннер для README
+examples/             пример своего каталога
 tests/                44 теста pytest
 scripts/build_exe.ps1 сборка EXE через PyInstaller
 .github/workflows/tests.yml  CI-матрица Python 3.10 / 3.12 / 3.13
@@ -162,6 +217,8 @@ python -m pytest -q
 ```
 
 Сборка кладёт `dist\cs2-skin-tool.exe` и `dist\cs2-skin-tool.exe.sha256`.
+
+[Статус CI](https://github.com/Depechehu/cs2-skin-tool/actions/workflows/tests.yml) — workflow `tests`.
 
 ## Лицензия и оговорки
 

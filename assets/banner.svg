@@ -5,11 +5,11 @@
       <stop offset="0.6" stop-color="#111827"/>
       <stop offset="1" stop-color="#1a1206"/>
     </linearGradient>
-    <radialGradient id="glowA" cx="0.1" cy="0.15" r="0.65">
-      <stop offset="0" stop-color="#ff8a00" stop-opacity="0.38"/>
+    <radialGradient id="glowA" cx="0.08" cy="0.12" r="0.6">
+      <stop offset="0" stop-color="#ff8a00" stop-opacity="0.36"/>
       <stop offset="1" stop-color="#ff8a00" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="glowB" cx="0.95" cy="0.15" r="0.6">
+    <radialGradient id="glowB" cx="0.96" cy="0.1" r="0.55">
       <stop offset="0" stop-color="#38bdf8" stop-opacity="0.22"/>
       <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
     </radialGradient>
@@ -27,58 +27,73 @@
       <stop offset="0" stop-color="#ffffff" stop-opacity="0.08"/>
       <stop offset="1" stop-color="#ffffff" stop-opacity="0.02"/>
     </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff8a00" stop-opacity="0.9"/>
+      <stop offset="0.5" stop-color="#ff8a00" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
     <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
       <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1"/>
     </pattern>
   </defs>
 
+  <!-- фон -->
   <rect width="1200" height="320" fill="url(#bg)"/>
   <rect width="1200" height="320" fill="url(#grid)"/>
   <rect width="1200" height="320" fill="url(#glowA)"/>
   <rect width="1200" height="320" fill="url(#glowB)"/>
+  <rect x="0" y="0" width="1200" height="3" fill="url(#edge)"/>
 
   <!-- логотип -->
-  <rect x="56" y="84" width="152" height="152" rx="34" fill="url(#logo)"/>
-  <rect x="56" y="84" width="152" height="152" rx="34" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="2"/>
-  <circle cx="132" cy="160" r="46" fill="none" stroke="#ffffff" stroke-opacity="0.9" stroke-width="5"/>
-  <circle cx="132" cy="160" r="14" fill="#ffffff"/>
-  <path d="M132 96v30M132 194v30M68 160h30M166 160h30" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
-  <text x="132" y="262" text-anchor="middle" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="3" fill="#ffb347">CS2</text>
+  <g>
+    <rect x="56" y="84" width="152" height="152" rx="34" fill="url(#logo)"/>
+    <rect x="56" y="84" width="152" height="152" rx="34" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="2"/>
+    <circle cx="132" cy="160" r="44" fill="none" stroke="#ffffff" stroke-opacity="0.92" stroke-width="5"/>
+    <circle cx="132" cy="160" r="13" fill="#ffffff"/>
+    <path d="M132 98v20M132 202v20M70 160h20M174 160h20" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+    <text x="132" y="268" text-anchor="middle" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="3" fill="#ffb347">CS2</text>
+  </g>
 
-  <!-- заголовок -->
-  <text x="244" y="146" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-size="66" font-weight="800" fill="url(#title)">CS2 Skin Tool</text>
-  <text x="246" y="192" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-size="22" font-weight="600" fill="#cbd5e1">Каталог скинов · Трейд-ап калькулятор · Учёт инвентаря</text>
+  <!-- заголовок и подзаголовок -->
+  <text x="244" y="142" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-size="64" font-weight="800" fill="url(#title)">CS2 Skin Tool</text>
+  <g font-family="'Segoe UI', Roboto, Arial, sans-serif" font-size="20" font-weight="600" fill="#cbd5e1">
+    <text x="244" y="184">Каталог скинов · Трейд-ап калькулятор</text>
+    <text x="244" y="212">Учёт инвентаря · Отчёты CSV / HTML</text>
+  </g>
 
   <!-- плашки -->
-  <g font-family="'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="700">
-    <rect x="246" y="220" width="92" height="34" rx="17" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.2"/>
-    <text x="292" y="242" text-anchor="middle" fill="#e2e8f0">Офлайн</text>
+  <g font-family="'Segoe UI', Roboto, Arial, sans-serif" font-size="13" font-weight="700" fill="#e2e8f0">
+    <rect x="244" y="234" width="84" height="34" rx="17" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.22"/>
+    <text x="286" y="256" text-anchor="middle">Офлайн</text>
 
-    <rect x="350" y="220" width="136" height="34" rx="17" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.2"/>
-    <text x="418" y="242" text-anchor="middle" fill="#e2e8f0">Windows EXE</text>
+    <rect x="338" y="234" width="122" height="34" rx="17" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.22"/>
+    <text x="399" y="256" text-anchor="middle">Windows EXE</text>
 
-    <rect x="498" y="220" width="116" height="34" rx="17" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.2"/>
-    <text x="556" y="242" text-anchor="middle" fill="#e2e8f0">CSV / HTML</text>
+    <rect x="470" y="234" width="110" height="34" rx="17" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.22"/>
+    <text x="525" y="256" text-anchor="middle">CSV / HTML</text>
 
-    <rect x="626" y="220" width="60" height="34" rx="17" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.2"/>
-    <text x="656" y="242" text-anchor="middle" fill="#e2e8f0">MIT</text>
+    <rect x="590" y="234" width="58" height="34" rx="17" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.22"/>
+    <text x="619" y="256" text-anchor="middle">MIT</text>
   </g>
 
   <!-- карточка справа -->
   <g font-family="'Segoe UI', Roboto, Arial, sans-serif">
-    <rect x="760" y="58" width="388" height="204" rx="18" fill="url(#card)" stroke="#ffffff" stroke-opacity="0.14"/>
-    <text x="786" y="92" font-size="13" font-weight="700" letter-spacing="1.5" fill="#94a3b8">ВОЗМОЖНОСТИ</text>
+    <rect x="772" y="56" width="372" height="208" rx="18" fill="url(#card)" stroke="#ffffff" stroke-opacity="0.16"/>
+    <text x="796" y="94" font-size="12.5" font-weight="700" letter-spacing="1.6" fill="#94a3b8">ВОЗМОЖНОСТИ</text>
+    <rect x="796" y="104" width="44" height="3" rx="1.5" fill="#ff8a00" fill-opacity="0.9"/>
 
-    <circle cx="794" cy="122" r="5" fill="#ff8a00"/>
-    <text x="812" y="127" font-size="15" font-weight="600" fill="#e2e8f0">85 скинов · 8 коллекций</text>
+    <g font-size="14" font-weight="600" fill="#e2e8f0">
+      <circle cx="798" cy="126" r="4" fill="#ff8a00"/>
+      <text x="814" y="131">85 скинов · 8 коллекций</text>
 
-    <circle cx="794" cy="156" r="5" fill="#ff8a00"/>
-    <text x="812" y="161" font-size="15" font-weight="600" fill="#e2e8f0">Трейд-ап: 10 → 1, вероятности, ROI</text>
+      <circle cx="798" cy="160" r="4" fill="#ff8a00"/>
+      <text x="814" y="165">Трейд-ап: 10 → 1, вероятности, ROI</text>
 
-    <circle cx="794" cy="190" r="5" fill="#ff8a00"/>
-    <text x="812" y="195" font-size="15" font-weight="600" fill="#e2e8f0">Инвентарь и отчёты CSV / HTML</text>
+      <circle cx="798" cy="194" r="4" fill="#ff8a00"/>
+      <text x="814" y="199">Инвентарь и отчёты CSV / HTML</text>
 
-    <circle cx="794" cy="224" r="5" fill="#38bdf8"/>
-    <text x="812" y="229" font-size="15" font-weight="600" fill="#e2e8f0">Свой каталог: --catalog</text>
+      <circle cx="798" cy="228" r="4" fill="#38bdf8"/>
+      <text x="814" y="233">Свой каталог: --catalog</text>
+    </g>
   </g>
 </svg>

@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Сборка
+build/
+dist/
+*.spec
+
+# Локальные данные и отчёты
+inventory.json
+*.tmp
+*.log

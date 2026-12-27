@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cs2-skin-tool"
+version = "1.0.0"
+description = "Офлайн-каталог скинов CS2, трейд-ап калькулятор и учёт инвентаря"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Depechehu" }]
+keywords = ["cs2", "skins", "trade-up", "inventory", "cli", "offline"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Topic :: Games/Entertainment",
+]
+
+[project.urls]
+Homepage = "https://github.com/Depechehu/cs2-skin-tool"
+Repository = "https://github.com/Depechehu/cs2-skin-tool"
+
+[project.scripts]
+cs2-skin-tool = "cs2_skin_tool.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["cs2_skin_tool*"]
+
+[tool.setuptools.package-data]
+cs2_skin_tool = ["data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

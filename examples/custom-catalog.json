@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "currency": "USD",
+  "skins": [
+    {"id": "demo-ak-47-mil", "weapon": "AK-47", "name": "Starter", "collection": "Demo Collection", "rarity": "Mil-Spec", "min_float": 0.00, "max_float": 0.60, "price_usd": 0.50},
+    {"id": "demo-m4a4-mil", "weapon": "M4A4", "name": "Starter", "collection": "Demo Collection", "rarity": "Mil-Spec", "min_float": 0.00, "max_float": 0.60, "price_usd": 0.40},
+    {"id": "demo-awp-restricted", "weapon": "AWP", "name": "Middle", "collection": "Demo Collection", "rarity": "Restricted", "min_float": 0.00, "max_float": 0.60, "price_usd": 2.00},
+    {"id": "demo-ak-47-redline", "weapon": "AK-47", "name": "Redline", "collection": "Demo Collection", "rarity": "Classified", "min_float": 0.10, "max_float": 0.70, "price_usd": 8.50},
+    {"id": "demo-awp-covert", "weapon": "AWP", "name": "Top", "collection": "Demo Collection", "rarity": "Covert", "min_float": 0.00, "max_float": 0.60, "price_usd": 20.00}
+  ]
+}
